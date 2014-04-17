@@ -1,6 +1,7 @@
-Note: for known issues with specific CDI features, head to [Known issues of OmniFaces CDI features in combination with specific application servers](https://github.com/omnifaces/omnifaces/wiki/Known-Issues-CDI).
+This wiki lists known issues of OmniFaces in combination with specific JSF implementations, JSF component libraries and application servers.
 
-##Known issues of OmniFaces in combination with specific JSF implementations, JSF component libraries and application servers
+Note: for known issues with specific CDI features, head to [Known Issues (CDI)](https://github.com/omnifaces/omnifaces/wiki/Known-Issues-(CDI)).
+
 
 ### Mojarra 2.0.0-2.1.7
 
