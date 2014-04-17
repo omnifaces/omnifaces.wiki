@@ -1,4 +1,4 @@
-### Compatibility Matrix
+### Compatibility between OmniFaces versions and specific versions of popular Application Servers
 
 The servers listed below have been tested with the listed version of OmniFaces. Testing currently happens by running our [showcase](http://showcase.omnifaces.org) on each server. A pass means this application starts up, all pages can be requested and all demonstrated functionality works. At the moment we still do this manually (yes, we really should automate this), so although we try to be thorough there's a chance we might have missed something.
 
