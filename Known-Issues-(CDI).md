@@ -1,6 +1,6 @@
 This wiki lists known issues of OmniFaces CDI features in combination with specific application servers. Note: for known issues with general features, head to [Known Issues (general)](https://github.com/omnifaces/omnifaces/wiki/Known-Issues-(general)).
 
-All CDI features have been tested in OmniFaces showcase application which is deployed in flavor of a Java EE 6 compatible WAR in various containers. The compatibility matrix is listed in [compatibility matrix](https://github.com/omnifaces/omnifaces/wiki/Compatibility-between-OmniFaces-versions-and-specific-versions-of-popular-Application-Servers).
+All CDI features have been tested in OmniFaces showcase application which is deployed in flavor of a Java EE 6 compatible WAR in various containers. The compatibility matrix is listed in [compatibility matrix](https://github.com/omnifaces/omnifaces/wiki/Compatibility-Matrix).
 
 The story changes when OmniFaces is included in multiple WARs enclosed in the very same EAR. In contrary to what most developers would intuitively expect, the CDI context is in this case not WAR-wide, but EAR-wide. This unclarity in the CDI specification has been discussed numerous times at the following places:
 
