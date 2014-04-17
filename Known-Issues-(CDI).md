@@ -1,4 +1,4 @@
-##Known issues of OmniFaces CDI features in combination with specific application servers
+This wiki lists known issues of OmniFaces CDI features in combination with specific application servers. Note: for known issues with general features, head to [Known Issues (general)](https://github.com/omnifaces/omnifaces/wiki/Known-Issues-(general)).
 
 All CDI features have been tested in OmniFaces showcase application which is deployed in flavor of a Java EE 6 compatible WAR in various containers. The compatibility matrix is listed in [compatibility matrix](https://github.com/omnifaces/omnifaces/wiki/Compatibility-between-OmniFaces-versions-and-specific-versions-of-popular-Application-Servers).
 
