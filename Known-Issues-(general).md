@@ -97,18 +97,20 @@ This is caused by a MyFaces bug in component ID generation. This has been report
 
 The `FullAjaxExceptionHandler` will not work on PrimeFaces ajax requests, because PrimeFaces did by design not support an ajax render of `@all` before version 3.2. If you can't upgrade to at least PrimeFaces 3.2, then you can workaround it with the following script which should be loaded after PrimeFaces' own scripts (just referencing it by `<h:outputScript>` anywhere in the view ought to be sufficient):
 
-    var originalPrimeFacesAjaxResponseFunction = PrimeFaces.ajax.AjaxResponse;
-    PrimeFaces.ajax.AjaxResponse = function(responseXML) {
-       var newViewRoot = $(responseXML.documentElement).find("update[id='javax.faces.ViewRoot']").text();
+```JavaScript
+var originalPrimeFacesAjaxResponseFunction = PrimeFaces.ajax.AjaxResponse;
+PrimeFaces.ajax.AjaxResponse = function(responseXML) {
+   var newViewRoot = $(responseXML.documentElement).find("update[id='javax.faces.ViewRoot']").text();
     
-        if (newViewRoot) {
-           $('head').html(newViewRoot.substring(newViewRoot.indexOf("<head>") + 6, newViewRoot.indexOf("</head>")));
-           $('body').html(newViewRoot.substring(newViewRoot.indexOf("<body>") + 6, newViewRoot.indexOf("</body>")));
-        }
-        else {
-            originalPrimeFacesAjaxResponseFunction.apply(this, arguments);
-        }
-    };
+    if (newViewRoot) {
+       $('head').html(newViewRoot.substring(newViewRoot.indexOf("<head>") + 6, newViewRoot.indexOf("</head>")));
+       $('body').html(newViewRoot.substring(newViewRoot.indexOf("<body>") + 6, newViewRoot.indexOf("</body>")));
+    }
+    else {
+        originalPrimeFacesAjaxResponseFunction.apply(this, arguments);
+    }
+};
+```
 
 ### PrimeFaces Mobile (all versions)
 
