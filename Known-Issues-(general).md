@@ -182,4 +182,4 @@ Using `#{now}` and `#{startup}` will cause an exception with the following root 
         at com.sun.faces.facelets.compiler.TextInstruction.write(TextInstruction.java:85)
         ... 39 more
 
-The cause is unknown. This is already reported as [GlassFish issue 20775](https://java.net/jira/browse/GLASSFISH-20775), which is currently still open and unfixed. A workaround would be to create `#{now}` (and `#{startup}`) yourself using a servlet filter.
+The cause is unknown. This is already reported as [GlassFish issue 20775](https://java.net/jira/browse/GLASSFISH-20775), which is currently still open and unfixed. A workaround would be to create `#{now}` (and `#{startup}`) yourself using a servlet filter. See also [this Stack Overflow question](http://stackoverflow.com/q/22885691/157882).
