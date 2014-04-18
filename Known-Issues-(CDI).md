@@ -16,14 +16,14 @@ For the CDI viewscope there's no workaround/solution as it really needs to be in
 
 So far, those issues are fleshed out in [this blog](http://balusc.blogspot.com/2013/10/cdi-behaved-unexpectedly-in-ear-so.html) and the following EAR-capable application servers have been tested for the CDI features:
 
-                            | converter/validator   | view scope            | param
-    ------------------------+-----------------------+-----------------------+----------------------------------
-    JBoss EAP 6.1           | works in all WARs     | works in only one WAR | works in all WARs
-    JBoss WildFly 8 alpha 4 | works in all WARs     | works in only one WAR | works in all WARs
-    GlassFish 3.1.2.2       | works in only one WAR | works in only one WAR | works in all WARs
-    GlassFish 4.0           | works in all WARs     | works in only one WAR | deploy fails when @Param is used
-    Geronimo 3.0.0.4/3.0.1  | works in all WARs     | works in only one WAR | works in only one WAR
-    WebLogic 12.1.2         | works in all WARs     | works in neither war  | works in all WARs
+*Application Server*                        | `@FacesConverter/Validator`   | `@ViewScoped`            | `@Param`
+:-----------------------|-----------------------|-----------------------|----------------------------------
+**JBoss EAP 6.1**           | works in all WARs     | works in only one WAR | works in all WARs
+**JBoss WildFly 8 alpha 4** | works in all WARs     | works in only one WAR | works in all WARs
+**GlassFish 3.1.2.2**       | works in only one WAR | works in only one WAR | works in all WARs
+**GlassFish 4.0**           | works in all WARs     | works in only one WAR | deploy fails when `@Param` is used
+**Geronimo 3.0.0.4/3.0.1**  | works in all WARs     | works in only one WAR | works in only one WAR
+**WebLogic 12.1.2**         | works in all WARs     | works in neither war  | works in all WARs
 
 In case of GlassFish 3.1.2.2, the CDI converter/validator works in only one WAR because of classloading issues (the application scoped bean didn't pass the `instanceof` test on the interface due to a bug in GlassFish). In other WARs it should deploy just fine, but appear as uninjected (i.e. the EJB and CDI bean are never injected and remains `null`).
 
