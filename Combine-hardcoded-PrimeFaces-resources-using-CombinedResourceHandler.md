@@ -12,54 +12,58 @@ Basically, you need to create a custom `HeadRenderer` and explicitly declare tho
 
 Assuming that you're using the PrimeFaces default "aristo" theme, here's an example:
 
-    package com.example;
+```Java
+package com.example;
 
-    import java.io.IOException;
+import java.io.IOException;
 
-    import javax.faces.application.ResourceDependencies;
-    import javax.faces.application.ResourceDependency;
-    import javax.faces.component.UIComponent;
-    import javax.faces.context.FacesContext;
-    import javax.faces.render.Renderer;
+import javax.faces.application.ResourceDependencies;
+import javax.faces.application.ResourceDependency;
+import javax.faces.component.UIComponent;
+import javax.faces.context.FacesContext;
+import javax.faces.render.Renderer;
 
-    @ResourceDependencies({
-        @ResourceDependency(library="primefaces-aristo", name="theme.css"),
-        @ResourceDependency(library="primefaces", name="primefaces.js"), // Only necessary when at least one validation JS files needs to be included.
-        @ResourceDependency(library="primefaces", name="validation/validation.js"), // Only necessary when you need <p:clientValidator>.
-        @ResourceDependency(library="primefaces", name="validation/beanvalidation.js") // Only necessary when you use JSR303 bean validation.
-    })
-    public class HeadRenderer extends Renderer {
+@ResourceDependencies({
+    @ResourceDependency(library="primefaces-aristo", name="theme.css"),
+    @ResourceDependency(library="primefaces", name="primefaces.js"), // Only necessary when at least one validation JS files needs to be included.
+    @ResourceDependency(library="primefaces", name="validation/validation.js"), // Only necessary when you need <p:clientValidator>.
+    @ResourceDependency(library="primefaces", name="validation/beanvalidation.js") // Only necessary when you use JSR303 bean validation.
+})
+public class HeadRenderer extends Renderer {
 
-        @Override
-        public void encodeBegin(FacesContext context, UIComponent component) throws IOException {
-            context.getResponseWriter().startElement("head", component);
-        }
-
-        @Override
-        public void encodeChildren(FacesContext context, UIComponent component) throws IOException {
-            // NOOP.
-        }
-
-        @Override
-        public void encodeEnd(FacesContext context, UIComponent component) throws IOException {
-            for (UIComponent resource : context.getViewRoot().getComponentResources(context, "head")) {
-                resource.encodeAll(context);
-            }
-
-            context.getResponseWriter().endElement("head");
-        }
-
+    @Override
+    public void encodeBegin(FacesContext context, UIComponent component) throws IOException {
+        context.getResponseWriter().startElement("head", component);
     }
+
+    @Override
+    public void encodeChildren(FacesContext context, UIComponent component) throws IOException {
+        // NOOP.
+    }
+
+    @Override
+    public void encodeEnd(FacesContext context, UIComponent component) throws IOException {
+        for (UIComponent resource : context.getViewRoot().getComponentResources(context, "head")) {
+            resource.encodeAll(context);
+        }
+
+        context.getResponseWriter().endElement("head");
+    }
+
+}
+```
 
 To get it to run, register it as follows in `faces-config.xml`:
 
-    <render-kit>
-        <renderer>
-            <component-family>javax.faces.Output</component-family>
-            <renderer-type>javax.faces.Head</renderer-type>
-            <renderer-class>com.example.HeadRenderer</renderer-class>
-        </renderer>
-    </render-kit>
+```XML
+<render-kit>
+    <renderer>
+        <component-family>javax.faces.Output</component-family>
+        <renderer-type>javax.faces.Head</renderer-type>
+        <renderer-class>com.example.HeadRenderer</renderer-class>
+    </renderer>
+</render-kit>
+```
 
 This way those PrimeFaces resources will be combined by `CombinedResourceHandler` as well, as first resource.
 
