@@ -7,10 +7,10 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP (currentl
 ### Java EE 6
 
     OmniFaces | JBoss EAP | GlassFish | TomEE       | Tomcat+Weld   | WebLogic      | WebSphere | Liberty | Geronimo WASCE | Geronimo Apache | Resin
-    ----------+-----------+-----------+-------------+---------------+---------------+-----------+---------+----------------+-----------------+------------------
-    1.5       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2       |               | 12.1.1        |           |         |                |                 |   
-    1.6       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.1/12.1.2 | 8.5.0.2   | 8.5.5   | 3.0.0.4        | 3.0.1           | X (tested 4.0.38)
-    1.6.1     | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.2        |           |         | 3.0.0.4        | 3.0.1           | 
+    ----------|-----------|-----------|-------------|---------------|---------------|-----------|---------|----------------|-----------------|------------------
+    *1.5*       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2       |               | 12.1.1        |           |         |                |                 |   
+    *1.6*       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.1/12.1.2 | 8.5.0.2   | 8.5.5   | 3.0.0.4        | 3.0.1           | X (tested 4.0.38)
+    *1.6.1*     | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.2        |           |         | 3.0.0.4        | 3.0.1           | 
 
 Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase application worked around that. Unfortunately it also doesn't support generic producer methods which causes a failed deployment.
 
