@@ -2,7 +2,7 @@ This wiki describes the compatibility between OmniFaces versions and specific ve
 
 Also note that our showcase doesn't demonstrate each and every feature that's in OmniFaces. We try to keep coverage high, but's it's not 100%.
 
-Our live showcase applications runs on OpenShift, which uses JBoss EAP (currently version 6.1, previously 6.0.1). This means that JBoss EAP is typically the server that's tested best.
+Our live showcase applications runs on OpenShift, which uses JBoss EAP (currently version 6.2, previously 6.1 and 6.0.1). This means that JBoss EAP is typically the server that's tested best.
 
 ### Java EE 6
 
@@ -11,6 +11,7 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP (currentl
 **1.5**       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2       |               | 12.1.1        |           |         |                |                 |   
 **1.6**       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.1/12.1.2 | 8.5.0.2   | 8.5.5   | 3.0.0.4        | 3.0.1           | **X** (tested 4.0.38)
 **1.6.1**     | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.2        |           |         | 3.0.0.4        | 3.0.1           | 
+**1.8**     | 6.2 |  |  |  |         |           |   1.0.5 (8.5.5.2) |    |      | 
 
 Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase application worked around that. Unfortunately it also doesn't support generic producer methods which causes a failed deployment.
 
