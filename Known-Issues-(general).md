@@ -183,3 +183,18 @@ Using `#{now}` and `#{startup}` will cause an exception with the following root 
         ... 39 more
 
 The cause is unknown. This is already reported as [GlassFish issue 20775](https://java.net/jira/browse/GLASSFISH-20775), which is currently still open and unfixed. A workaround would be to create `#{now}` (and `#{startup}`) yourself using a servlet filter. See also [this Stack Overflow question](http://stackoverflow.com/q/22885691/157882).
+
+### Liberty 1.0.x (8.5.x) / WebSphere 8.5.x
+
+CDI injection in converters and validators does not work in Liberty 1.0.x (8.5.x) and WebSphere 8.5.x. There'll be no exception, but a null value is injected instead of the actual instance.
+
+The problem is caused by the fact that the mentioned servers from IBM (Liberty and WebSphere thus) ship with a very old version of MyFaces, namely 2.0.4. Among its many bugs, a particular problem is with state management (related to https://issues.apache.org/jira/browse/MYFACES-3257). This was fixed in MyFaces 2.0.8 and 2.1.2.
+
+Unfortunately it's not really feasible to upgrade MyFaces in those IBM servers.
+
+The workaround is to have Converters and Validators implement the Serializable interface.
+
+See https://code.google.com/p/omnifaces/issues/detail?id=183 for additional details.
+
+(last tested with Liberty 1.0.5 (8.5.5.2))
+
