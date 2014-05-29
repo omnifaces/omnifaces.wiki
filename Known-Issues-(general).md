@@ -198,3 +198,25 @@ See https://code.google.com/p/omnifaces/issues/detail?id=183 for additional deta
 
 (last tested with Liberty 1.0.5 (8.5.5.2))
 
+### Resin 4.0.38 (anything older than 4.0.40)
+
+Resin 4.0.38 it doesn't support generic producer methods which causes a failed deployment. On Resin 4.0.40 this will work correctly.
+
+## Resin 4.0.40 (likely all versions)
+
+On Resin the <o:methodParam> doesn't work for actions, but does work for action listeners. It will result in an exception like the following:
+
+`javax.el.ELException: //server/omnifaces-showcase/WEB-INF/tags/actionmethod.xhtml @8,53 action="#{method}": 'method' is an illegal method expression on com.caucho.el.ValueExpr`
+	`at com.sun.faces.facelets.el.TagMethodExpression.invoke(TagMethodExpression.java:111)`
+	`at javax.faces.component.MethodBindingMethodExpressionAdapter.invoke(MethodBindingMethodExpressionAdapter.java:87)`
+	`at com.sun.faces.application.ActionListenerImpl.processAction(ActionListenerImpl.java:101)`
+	`at javax.faces.component.UICommand.broadcast(UICommand.java:315)`
+	`at javax.faces.component.UIViewRoot.broadcastEvents(UIViewRoot.java:786)`
+	`at javax.faces.component.UIViewRoot.processApplication(UIViewRoot.java:1251)`
+	`at com.sun.faces.lifecycle.InvokeApplicationPhase.execute(InvokeApplicationPhase.java:81)`
+	`at com.sun.faces.lifecycle.Phase.doPhase(Phase.java:101)`
+	`at com.sun.faces.lifecycle.LifecycleImpl.execute(LifecycleImpl.java:118)`
+	`at javax.faces.webapp.FacesServlet.service(FacesServlet.java:593)`
+	`at com.caucho.server.dispatch.ServletFilterChain.doFilter(ServletFilterChain.java:109)`
+
+Last tested on Resin 4.0.40
