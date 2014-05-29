@@ -202,9 +202,9 @@ See https://code.google.com/p/omnifaces/issues/detail?id=183 for additional deta
 
 Resin 4.0.38 it doesn't support generic producer methods which causes a failed deployment. On Resin 4.0.40 this will work correctly.
 
-## Resin 4.0.40 (likely all versions)
+### Resin 4.0.40 (likely all versions)
 
-On Resin the <o:methodParam> doesn't work for actions, but does work for action listeners. It will result in an exception like the following:
+On Resin the &lt;o:methodParam&gt; tag handler doesn't work for actions, but does work for action listeners. It will result in an exception like the following:
 
     javax.el.ELException: //server/omnifaces-showcase/WEB-INF/tags/actionmethod.xhtml @8,53 action="#{method}": 'method' is an illegal method expression on com.caucho.el.ValueExpr
 	at com.sun.faces.facelets.el.TagMethodExpression.invoke(TagMethodExpression.java:111)
