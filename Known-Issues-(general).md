@@ -126,6 +126,24 @@ PrimeFaces Extensions JS resource `primefaces-extensions.js` is incompatible wit
 
 RichFaces custom implementation of `PartialViewContext` is not delegating to the `endDocument()` call when the current `PartialResponseWriter` does not seem to be an instance of their own implementation, but is instead wrapped by the one from another JSF library, such as OmniFaces, PrimeFaces and more. This will result in broken ajax responses in certain environments wherein RichFaces is initialized *before* the other JSF library. See also [issue 191](https://code.google.com/p/omnifaces/issues/detail?id=191).
 
+### GlassFish 3.x
+
+In GlassFish 3.x the request scope is not available in a request listener. Attempting to instantiate a request scoped bean from within such request listener will thus result in a context not active exception.
+
+Furthermore, instantiating session scoped beans from within a session listener will corrupt the session, causing an exception like the following when accessing the session afterwards:
+
+    java.lang.IllegalArgumentException: Should never reach here
+       at org.apache.catalina.connector.SessionTracker.track(SessionTracker.java:168)
+       at org.apache.catalina.connector.Request.doGetSession(Request.java:2939)
+       at org.apache.catalina.connector.Request.getSession(Request.java:2583)
+       at org.apache.catalina.connector.RequestFacade.getSession(RequestFacade.java:920)
+       at javax.servlet.http.HttpServletRequestWrapper.getSession(HttpServletRequestWrapper.java:259)
+       at com.sun.faces.context.ExternalContextImpl.getSession(ExternalContextImpl.java:155)
+       at javax.faces.context.ExternalContextWrapper.getSession(ExternalContextWrapper.java:396)
+       at javax.faces.context.ExternalContextWrapper.getSession(ExternalContextWrapper.java:396)
+
+There is a workaround available that's documented here: http://omnifaces.org/docs/javadoc/current/org/omnifaces/cdi/Eager.html
+
 
 ### GlassFish 3.x and 4.0.0 (anything older than 4.0.1)
 
