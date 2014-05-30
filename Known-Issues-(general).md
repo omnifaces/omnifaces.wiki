@@ -238,4 +238,4 @@ On Resin the &lt;o:methodParam&gt; tag handler doesn't work for actions, but doe
 	at javax.faces.webapp.FacesServlet.service(FacesServlet.java:593)
 	at com.caucho.server.dispatch.ServletFilterChain.doFilter(ServletFilterChain.java:109)
 
-Last tested on Resin 4.0.40
+(last tested on Resin 4.0.40)
