@@ -144,6 +144,7 @@ Furthermore, instantiating session scoped beans from within a session listener w
 
 There is a workaround available that's documented here: http://omnifaces.org/docs/javadoc/current/org/omnifaces/cdi/Eager.html
 
+(last tested with GlassFish 3.1.2.2)
 
 ### GlassFish 3.x and 4.0.0 (anything older than 4.0.1)
 
