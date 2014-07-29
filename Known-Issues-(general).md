@@ -117,7 +117,7 @@ PrimeFaces.ajax.AjaxResponse = function(responseXML) {
 PrimeFaces Mobile is incompatible with `CombinedResourceHandler`. It does not make use of JSF component resource facility. Instead, all CSS/JS resources are hardcoded in the `PageRenderer`. Also, any custom styles/scripts are been added as a facet of the page instead of to the `<h:head>`. The `CombinedResourceHandler` is only capable of combining JSF component resources, not hardcoded or faceted resources.
 
 
-### PrimeFaces Extensions ?-2.0.0 (and probably future versions)
+### PrimeFaces Extensions <=0.7.1-2.0.0 (and probably future versions)
 
 PrimeFaces Extensions JS resource `primefaces-extensions.js` is incompatible with `CombinedResourceHandler`. During load, it attempts to figure the version from its own `<script>` element in order to dynamically load additional CSS/JS resources. This is however absent and the attempt fails with a JS error which in turn causes the dynamic loading of additional CSS/JS resources for e.g. CKEditor to fail. See also [issue 189](https://code.google.com/p/omnifaces/issues/detail?id=189).
 
