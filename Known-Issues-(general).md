@@ -121,6 +121,21 @@ PrimeFaces Mobile is incompatible with `CombinedResourceHandler`. It does not ma
 
 PrimeFaces Extensions JS resource `primefaces-extensions.js` is incompatible with `CombinedResourceHandler`. During load, it attempts to figure the version from its own `<script>` element in order to dynamically load additional CSS/JS resources. This is however absent and the attempt fails with a JS error which in turn causes the dynamic loading of additional CSS/JS resources for e.g. CKEditor to fail. See also [issue 189](https://code.google.com/p/omnifaces/issues/detail?id=189).
 
+Your best bet is to exclude `primefaces-extensions.js` from combining. First, make sure that the PrimeFaces Extensions own resource handler is explicitly declared *after* `CombinedResourceHandler` in `faces-config.xml`:
+
+```XML
+<resource-handler>org.omnifaces.resourcehandler.CombinedResourceHandler</resource-handler>
+<resource-handler>org.primefaces.extensions.application.PrimeFacesExtensionsResourceHandler</resource-handler>
+```
+
+Then, add the following entry to `web.xml` telling the `CombinedResourceHandler` to **not** combine the PrimeFaces Extensions main script file:
+
+```XML
+<context-param>
+    <param-name>org.omnifaces.COMBINED_RESOURCE_HANDLER_EXCLUDED_RESOURCES</param-name> 
+    <param-value>primefaces-extensions:primefaces-extensions.js</param-value> 
+</context-param>
+```
 
 ### RichFaces 4.3.1-4.3.2 (and probably future versions) 
 
