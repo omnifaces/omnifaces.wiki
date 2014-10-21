@@ -19,11 +19,13 @@ Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase ap
 
 *OmniFaces* | JBoss WildFly | GlassFish | TomEE | WebLogic | WebSphere | Liberty | Tomcat + Mojarra/Weld | Tomcat + MyFaces/OWB
 ----------|---------------|-----------|-------|----------|-----------|---------|----------------|----------------
-**1.6**     |               | 4.0(+)    |       |          |           |         |                |
-**1.6.1**   |               | 4.0(+)    |       |          |           |         |                |
-**1.8**     | 8.0           |           |       |          |           |         |                |
-**2.0**(*) | 8.1           | 4.1       |       |          |           |         |                |
+**1.6**     |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
+**1.6.1**   |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
+**1.8**     | 8.0           |           |   -   |  -       |  -      |   -     |                |
+**2.0**(*)  | 8.1           | 4.1       |   -   |  -       |  -      |   -     |                |
 
 +) Only `#{now}` and `#{startup}` fails in GlassFish 4.0, but works in 4.1. [This is a bug in GlassFish and already reported](https://github.com/omnifaces/omnifaces/wiki/Known-issues-of-OmniFaces-in-combination-with-specific-JSF-implementations,-JSF-component-libraries-and-application-servers#glassfish-400).
 
 *) First version to require Java EE 7 elements
+
+A "-" in the table means there wasn't a server available for the given Java EE version at the time OmniFaces was released. If there's nothing listed in the table for an OmniFaces/server combination it means we didn't test it, but it may just work.
