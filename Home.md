@@ -1,6 +1,7 @@
 The following wiki pages are available:
 
-- [Java EE 5 and 6 compatibility](https://github.com/omnifaces/omnifaces/wiki/Java-EE-5-and-6-compatibility) explains about the Java EE 6 dependency and Java EE 5 compatibility.
+- [Java EE 6 and 7 compatibility for OmniFaces 2.x](https://github.com/omnifaces/omnifaces/wiki/Java-EE-6-and-7-compatibility-for-OmniFaces-2.x) explains about the Java EE 7 dependency and Java EE 6 compatibility for OmniFaces 2.x.
+- [Java EE 5 and 6 compatibility for OmniFaces 1.x](https://github.com/omnifaces/omnifaces/wiki/Java-EE-5-and-6-compatibility-for-OmniFaces-1.x) explains about the Java EE 6 dependency and Java EE 5 compatibility for OmniFaces 1.x.
 - [Compatibility Matrix](https://github.com/omnifaces/omnifaces/wiki/Compatibility-Matrix)
 lists compatibility of OmniFaces versions with specific application servers.
 - [Known Issues (general)](https://github.com/omnifaces/omnifaces/wiki/Known-Issues-(general)) lists all known issues of OmniFaces with specific JSF implementations, JSF libraries and servers.
