@@ -18,7 +18,7 @@ Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase ap
 ### Java EE 7
 
 *OmniFaces* | JBoss WildFly | GlassFish | TomEE | WebLogic | WebSphere | Liberty | Tomcat+Mojarra+Weld | Tomcat+MyFaces+Weld | Tomcat+Mojarra+OWB | Tomcat+MyFaces+OWB |
-----------|---------------|-----------|-------|----------|-----------|---------|----------------|----------------|-----
+----------|---------------|-----------|-------|----------|-----------|---------|----------------|----------------|-------|----
 **1.6**     |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
 **1.6.1**   |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
 **1.8**     | 8.0           |           |   -   |  -       |  -      |   -     |                |
