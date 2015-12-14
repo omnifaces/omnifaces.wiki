@@ -117,24 +117,24 @@ PrimeFaces.ajax.AjaxResponse = function(responseXML) {
 PrimeFaces Mobile is incompatible with `CombinedResourceHandler`. It does not make use of JSF component resource facility. Instead, all CSS/JS resources are hardcoded in the `PageRenderer`. Also, any custom styles/scripts are been added as a facet of the page instead of to the `<h:head>`. The `CombinedResourceHandler` is only capable of combining JSF component resources, not hardcoded or faceted resources.
 
 
-### PrimeFaces Extensions <=0.7.1-2.0.0 (and probably future versions)
+### PrimeFaces Extensions <=0.7.1-4.0.0 (and probably future versions)
 
 PrimeFaces Extensions JS resource `primefaces-extensions.js` is incompatible with `CombinedResourceHandler`. During load, it attempts to figure the version from its own `<script>` element in order to dynamically load additional CSS/JS resources. This is however absent and the attempt fails with a JS error which in turn causes the dynamic loading of additional CSS/JS resources for e.g. CKEditor to fail. See also [issue 189](https://code.google.com/p/omnifaces/issues/detail?id=189).
 
-Your best bet is to exclude `primefaces-extensions.js` from combining. First, make sure that the PrimeFaces Extensions own resource handler is explicitly declared *after* `CombinedResourceHandler` in `faces-config.xml`:
-
-```XML
-<resource-handler>org.omnifaces.resourcehandler.CombinedResourceHandler</resource-handler>
-<resource-handler>org.primefaces.extensions.application.PrimeFacesExtensionsResourceHandler</resource-handler>
-```
-
-Then, add the following entry to `web.xml` telling the `CombinedResourceHandler` to **not** combine the PrimeFaces Extensions main script file:
+Your best bet is to exclude `primefaces-extensions.js` from combining by adding the following entry to `web.xml` telling the `CombinedResourceHandler` to **not** combine the PrimeFaces Extensions main script file:
 
 ```XML
 <context-param>
     <param-name>org.omnifaces.COMBINED_RESOURCE_HANDLER_EXCLUDED_RESOURCES</param-name> 
     <param-value>primefaces-extensions:primefaces-extensions.js</param-value> 
 </context-param>
+```
+
+If you're using PrimeFaces Extensions before version 3.0.0, then you also need to make sure that the PrimeFaces Extensions own resource handler is explicitly declared *after* `CombinedResourceHandler` in `faces-config.xml`:
+
+```XML
+<resource-handler>org.omnifaces.resourcehandler.CombinedResourceHandler</resource-handler>
+<resource-handler>org.primefaces.extensions.application.PrimeFacesExtensionsResourceHandler</resource-handler>
 ```
 
 ### RichFaces 4.3.1-4.3.2 (and probably future versions) 
