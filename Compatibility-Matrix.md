@@ -1,4 +1,4 @@
-This wiki describes the compatibility between OmniFaces versions and specific versions of popular application servers. The servers listed below have been tested with the listed version of OmniFaces. Testing currently happens by running our [showcase](http://showcase.omnifaces.org) on each server. A pass means this application starts up, all pages can be requested and all demonstrated functionality works. At the moment we still do this manually (yes, we really should automate this), so although we try to be thorough there's a chance we might have missed something.
+This wiki describes the compatibility between OmniFaces versions and specific versions of popular application servers. The servers listed below have been explicitly tested with the listed version of OmniFaces. Testing currently happens by running our [showcase](http://showcase.omnifaces.org) on each server. A pass means this application starts up, all pages can be requested and all demonstrated functionality works. At the moment we still do this manually (yes, we really should automate this), so although we try to be thorough there's a chance we might have missed something.
 
 Also note that our showcase doesn't demonstrate each and every feature that's in OmniFaces. We try to keep coverage high, but's it's not 100%.
 
@@ -11,7 +11,7 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP (currentl
 **1.5**       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2       |               | 12.1.1        |           |         |                |                 |   
 **1.6**       | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.1/12.1.2 | 8.5.0.2   | 8.5.5   | 3.0.0.4        | 3.0.1           | **X** (tested 4.0.38)
 **1.6.1**     | 6.0.1/6.1 | 3.1.2.2   | 1.5.2/1.6.0 | 7.0.42+1.1.14 | 12.1.2        |           |         | 3.0.0.4        | 3.0.1           | 
-**1.8**     | 6.2 | 3.1.2.2 | 1.6.0.2 | 7.0.53+2.2.0  |         |           |   1.0.5 (8.5.5.2) |    | |  4.0.40  
+**1.8**     | 6.2 | 3.1.2.2 | 1.6.0.2/1.7.3 | 7.0.53+2.2.0  |         |           |   1.0.5 (8.5.5.2) |    | |  4.0.40  
 
 Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase application worked around that. Unfortunately it also doesn't support generic producer methods which causes a failed deployment.
 
