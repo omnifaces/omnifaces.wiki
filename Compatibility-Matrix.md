@@ -22,8 +22,9 @@ Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase ap
 **1.6**     |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
 **1.6.1**   |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
 **1.8**     | 8.0           |           |   -   |  -       |  -      |   -     |                |
-**2.0**(*)  | 8.1           | 4.1       |   2.0.0 SNAPSHOT (20141118)   |  -       |  -      |   -     |                |
-**2.1**     | 8.2           | 4.1       |   2.0.0 SNAPSHOT (20150416)   |          |         | 2015.4.0.0-20150407-2322($) | 8.0.21+2.2.10+2.2.10 | 8.0.21+2.2.8+2.2.10 | 8.0.23+2.2.11+1.5.0($) | 8.0.23+2.2.8+1.5.0($) 
+**2.0**(*)  | 8.1           | 4.1       | 2.0.0 SNAPSHOT (20141118)   |  -       |  -      |   -     |                |
+**2.1**     | 8.2           | 4.1       | 2.0.0 SNAPSHOT (20150416)   |          |         | 2015.4.0.0-20150407-2322($) | 8.0.21+2.2.10+2.2.10 | 8.0.21+2.2.8+2.2.10 | 8.0.23+2.2.11+1.5.0($) | 8.0.23+2.2.8+1.5.0($) 
+**2.2**     | 8.2.1/9.0.1 | 4.1.1.154 | 7.0.0 M1 |  |  |  | 8.0.30+2.2.12+2.3.2 | 8.0.30+2.2.9+2.3.2 |  | 
 
 +) Only `#{now}` and `#{startup}` fails in GlassFish 4.0, but works in 4.1. [This is a bug in GlassFish and already reported](https://github.com/omnifaces/omnifaces/wiki/Known-issues-of-OmniFaces-in-combination-with-specific-JSF-implementations,-JSF-component-libraries-and-application-servers#glassfish-400).
 
