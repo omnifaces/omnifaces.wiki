@@ -17,14 +17,15 @@ Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase ap
 
 ### Java EE 7
 
-*OmniFaces* | JBoss WildFly | GlassFish | TomEE | WebLogic | WebSphere | Liberty | Tomcat+Mojarra+Weld | Tomcat+MyFaces+Weld | Tomcat+Mojarra+OWB | Tomcat+MyFaces+OWB |
+*OmniFaces* | JBoss WildFly | GlassFish/Payara | TomEE | WebLogic | WebSphere | Liberty | Tomcat+Mojarra+Weld | Tomcat+MyFaces+Weld | Tomcat+Mojarra+OWB | Tomcat+MyFaces+OWB |
 ----------|---------------|-----------|-------|----------|-----------|---------|----------------|----------------|-------|----
 **1.6**     |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
 **1.6.1**   |               | 4.0(+)    |   -   |  -       |  -      |   -     |                |
 **1.8**     | 8.0           |           |   -   |  -       |  -      |   -     |                |
 **2.0**(*)  | 8.1           | 4.1       | 2.0.0 SNAPSHOT (20141118)   |  -       |  -      |   -     |                |
 **2.1**     | 8.2           | 4.1       | 2.0.0 SNAPSHOT (20150416)   |          |         | 2015.4.0.0-20150407-2322($) | 8.0.21+2.2.10+2.2.10 | 8.0.21+2.2.8+2.2.10 | 8.0.23+2.2.11+1.5.0($) | 8.0.23+2.2.8+1.5.0($) 
-**2.2**     | 8.2.1/9.0.1 | 4.1.1.154 | 7.0.0 M1 |  |  |  | 8.0.30+2.2.12+2.3.2 | 8.0.30+2.2.9+2.3.2 | 8.0.30+2.2.12+1.6.2 | 8.0.30+2.2.9+1.6.2
+**2.2**     | 8.2.1/9.0.1 | 4.1.1.154 | 7.0.0 M1 |  |  | 8.5.5.8 | 8.0.30+2.2.12+2.3.2 | 8.0.30+2.2.9+2.3.2 | 8.0.30+2.2.12+1.6.2 | 8.0.30+2.2.9+1.6.2
+**2.3**     | 8.2.1/9.0.2/10.0.0 | 4.1.1.161 | 7.0.0 M2 |  |  | 8.5.5.8 | 8.0.30+2.2.12+2.3.2 | 8.0.30+2.2.9+2.3.2 | 8.0.30+2.2.12+1.6.2 | 8.0.30+2.2.9+1.6.2
 
 (+) Only `#{now}` and `#{startup}` fails. This is a bug in GlassFish 4.0 and already fixed in newer versions. [There are workarounds](http://stackoverflow.com/q/22885691/157882).
 
