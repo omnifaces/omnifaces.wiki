@@ -33,6 +33,6 @@ Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase ap
 
 ($) Only injection in `@FacesConverter` and `@FacesValidator` fails. This is a bug in OpenWebBeans 1.5.0 and already fixed in newer versions. The workaround is to manually grab bean by JNDI.
 
-(#) OpenWebBeans 1.6.2 (and probably all older versions too) will throw NPE during deserializing the session scoped CDI bean responsible for holding <o:socket> channels and users. The <o:socket> continues working, but endusers have to refresh their pages after a server restart in order to reconnect the websocket. See also [OWB issue 1123](https://issues.apache.org/jira/browse/OWB-1123).
+(#) OpenWebBeans 1.6.2 (and probably all older versions too) will throw NPE during deserializing the session scoped CDI bean responsible for holding `<o:socket>` channels and users. The websocket continues working, but endusers have to refresh their pages after a server restart in order to reconnect the websocket. See also [OWB issue 1123](https://issues.apache.org/jira/browse/OWB-1123).
 
 A "-" in the table means there wasn't a server available for the given Java EE version at the time OmniFaces was released. If there's nothing listed in the table for an OmniFaces/server combination it means we didn't test it, but it may just work.
