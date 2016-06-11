@@ -24,7 +24,7 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP / WildFly
 **2.3** | 8.2.1<br/>9.0.2<br/>10.0.0 | 4.1.1.161 | 7.0.0&nbsp;M2&nbsp;**(#)** |  |  | 8.5.5.8 | 8.0.32+2.2.13+2.3.3 | 8.0.32+2.2.9+2.3.3 | 8.0.32+2.2.13+1.6.2 | 8.0.32+2.2.9+1.6.2
 **2.4** | 8.2.1<br/>9.0.2<br/>10.0.0<br/>EAP&nbsp;7.0.0 | 4.1.1.162 | 7.0.0&nbsp;**(#)**<br/>7.0.0&nbsp;PLUME&nbsp;**(#)** |  |  | 8.5.5.9 | 8.0.35+2.2.13+2.3.4 | 8.0.35+2.2.10+2.3.4 |  | 
 
-**(+)** Only `#{now}` and `#{startup}` fails. This is a bug in GlassFish 4.0 and already fixed in newer versions. [There are workarounds](http://stackoverflow.com/q/22885691/157882).
+**(+)** Only `#{now}` and `#{startup}` fails. This is a bug in GlassFish 4.0 and already fixed in 4.1 and newer. [There are workarounds](http://stackoverflow.com/q/22885691/157882).
 
 **(X)** OmniFaces 2.0 does not deploy correctly on Tomcat with OpenWebBeans. Minimum of OmniFaces 2.1 is required for Tomcat+OWB.
 
