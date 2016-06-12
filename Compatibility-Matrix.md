@@ -32,6 +32,6 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP / WildFly
 
 **(#)** OpenWebBeans 1.6.2 and 1.6.3 (and probably all older versions too) will throw NPE during deserializing the session scoped CDI bean responsible for holding `<o:socket>` channels and users. The websocket continues working, but endusers have to refresh their pages after a server restart in order to reconnect the websocket. See also [OWB issue 1123](https://issues.apache.org/jira/browse/OWB-1123).
 
-**(%)** `<o:socket>` does not work at all in WebLogic 12.2.1 (and most likely older versions too) as one of its internal filters does not support async requests and throws `java.lang.IllegalStateException: The async-support is disabled on this request: weblogic.servlet.internal.ServletRequest` on push handshake request.
+**(%)** When using `<o:socket>` in WebLogic, make sure that any servlet filters matching `/omnifaces.push/*` URL pattern do touch the websocket handshake request/response, or are reconfigured to skip those, or at least have `<async-supported>true</async-supported>` set. Namely, WebLogic invokes webapp-provided filters first before its websocket filter. If there's e.g. a GZIP filter in between, then that could corrupt the websocket handshake request with a JavaScript error "Invalid status line".
 
 A "-" in the table means there wasn't a server available for the given Java EE version at the time OmniFaces was released. If there's nothing listed in the table for an OmniFaces/server combination it means we didn't test it, but it may just work.
