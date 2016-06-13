@@ -6,23 +6,23 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP / WildFly
 
 ### Java EE 6
 
-*OmniFaces* | JBoss&nbsp;EAP | GlassFish | TomEE       | Tomcat+Weld   | WebLogic      | WebSphere | Liberty | Geronimo&nbsp;WASCE | Geronimo&nbsp;Apache | Resin
+*OmniFaces* | JBoss | GlassFish | TomEE       | Tomcat+Weld   | WebLogic      | WebSphere | Liberty | Geronimo&nbsp;WASCE | Geronimo&nbsp;Apache | Resin
 ----------|-----------|-----------|-------------|---------------|---------------|-----------|---------|----------------|-----------------|------------------
-**1.5**       | 6.0.1<br/>6.1 | 3.1.2.2   | 1.5.2       |               | 12.1.1        |           |         |                |                 |   
-**1.6**       | 6.0.1<br/>6.1 | 3.1.2.2   | 1.5.2<br/>1.6.0 | 7.0.42+1.1.14 | 12.1.1<br/>12.1.2 | 8.5.0.2   | 8.5.5   | 3.0.0.4        | 3.0.1           | **(X)**&nbsp;(tested&nbsp;4.0.38)
-**1.8**     | 6.2 | 3.1.2.2 | 1.6.0.2<br/>1.7.3 | 7.0.53+2.2.0  |         |           |   1.0.5&nbsp;(8.5.5.2) |    | |  4.0.40  
+**1.5**       | EAP&nbsp;6.0.1<br/>EAP&nbsp;6.1 | 3.1.2.2   | 1.5.2       |               | 12.1.1        |           |         |                |                 |   
+**1.6**       | EAP&nbsp;6.0.1<br/>EAP&nbsp;6.1 | 3.1.2.2   | 1.5.2<br/>1.6.0 | 7.0.42+1.1.14 | 12.1.1<br/>12.1.2 | 8.5.0.2   | 8.5.5   | 3.0.0.4        | 3.0.1           | **(X)**&nbsp;(tested&nbsp;4.0.38)
+**1.8**     | EAP&nbsp;6.2 | 3.1.2.2 | 1.6.0.2<br/>1.7.3 | 7.0.53+2.2.0  |         |           |   8.5.5.2 |    | |  4.0.40  
 
 **(X)** Resin 4.0.38 doesn't support some methods in the Servlet API but the showcase application worked around that. Unfortunately it also doesn't support generic producer methods which causes a failed deployment.
 
 ### Java EE 7
 
-*OmniFaces* | JBoss&nbsp;WildFly | GlassFish/Payara | TomEE | Liberty | WebLogic | Tomcat+Mojarra+Weld | Tomcat+MyFaces+Weld | Tomcat+Mojarra+OWB | Tomcat+MyFaces+OWB |
+*OmniFaces* | JBoss | GlassFish/Payara | TomEE | Liberty | WebLogic | Tomcat+Mojarra+Weld | Tomcat+MyFaces+Weld | Tomcat+Mojarra+OWB | Tomcat+MyFaces+OWB |
 ----------|---------------|-----------|-------|----------|-----------|---------|----------------|----------------|-------|----
-**2.0** | 8.1 | 4.0&nbsp;**(+)**<br/>4.1 |  | - | - |  |  | **(X)** | **(X)**
-**2.1** | 8.2 | 4.1 | 1.7.2 | 2015.4.0.0&#8209;20150407&#8209;2322&nbsp;**($)** |  | 8.0.21+2.2.10+2.2.10 | 8.0.21+2.2.8+2.2.10 | 8.0.23+2.2.11+1.5.0&nbsp;**($)** | 8.0.23+2.2.8+1.5.0&nbsp;**($)** 
-**2.2** | 8.2.1<br/>9.0.1 | 4.1.1.154 | 7.0.0&nbsp;M1 | 8.5.5.8 |  | 8.0.30+2.2.12+2.3.2 | 8.0.30+2.2.9+2.3.2 | 8.0.30+2.2.12+1.6.2 | 8.0.30+2.2.9+1.6.2
-**2.3** | 8.2.1<br/>9.0.2<br/>10.0.0 | 4.1.1.161 | 7.0.0&nbsp;M2&nbsp;**(#)** | 8.5.5.8 |  | 8.0.32+2.2.13+2.3.3 | 8.0.32+2.2.9+2.3.3 | 8.0.32+2.2.13+1.6.2 | 8.0.32+2.2.9+1.6.2
-**2.4** | 8.2.1<br/>9.0.2<br/>10.0.0<br/>EAP&nbsp;7.0.0 | 4.1.1.162 | 7.0.0&nbsp;**(#)**<br/>7.0.0&nbsp;PLUME&nbsp;**(#)** | 8.5.5.9 | 12.2.1&nbsp;**(%)** | 8.0.35+2.2.13+2.3.4 | 8.0.35+2.2.10+2.3.4 |  | 
+**2.0** | WF&nbsp;8.1 | 4.0&nbsp;**(+)**<br/>4.1 |  | - | - |  |  | **(X)** | **(X)**
+**2.1** | WF&nbsp;8.2 | 4.1 | 1.7.2 | 8.5.5.6&nbsp;**($)** |  | 8.0.21+2.2.10+2.2.10 | 8.0.21+2.2.8+2.2.10 | 8.0.23+2.2.11+1.5.0&nbsp;**($)** | 8.0.23+2.2.8+1.5.0&nbsp;**($)** 
+**2.2** | WF&nbsp;8.2.1<br/>WF&nbsp;9.0.1 | 4.1.1.154 | 7.0.0&nbsp;M1 | 8.5.5.8 |  | 8.0.30+2.2.12+2.3.2 | 8.0.30+2.2.9+2.3.2 | 8.0.30+2.2.12+1.6.2 | 8.0.30+2.2.9+1.6.2
+**2.3** | WF&nbsp;8.2.1<br/>WF&nbsp;9.0.2<br/>WF&nbsp;10.0.0 | 4.1.1.161 | 7.0.0&nbsp;M2&nbsp;**(#)** | 8.5.5.8 |  | 8.0.32+2.2.13+2.3.3 | 8.0.32+2.2.9+2.3.3 | 8.0.32+2.2.13+1.6.2 | 8.0.32+2.2.9+1.6.2
+**2.4** | WF&nbsp;8.2.1<br/>WF&nbsp;9.0.2<br/>WF&nbsp;10.0.0<br/>EAP&nbsp;7.0.0 | 4.1.1.162 | 7.0.0&nbsp;**(#)**<br/>7.0.0&nbsp;PLUME&nbsp;**(#)** | 8.5.5.9 | 12.2.1&nbsp;**(%)** | 8.0.35+2.2.13+2.3.4 | 8.0.35+2.2.10+2.3.4 |  | 
 
 **(+)** Only `#{now}` and `#{startup}` fails. This is a bug in GlassFish 4.0 and already fixed in 4.1 and newer. [There are workarounds](http://stackoverflow.com/q/22885691/157882).
 
