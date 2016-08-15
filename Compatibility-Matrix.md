@@ -16,12 +16,12 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP / WildFly
 
 ### Java EE 7
 
-*OmniFaces* | JBoss | GlassFish/Payara | TomEE | Liberty | WebLogic | Tomcat+Mojarra+Weld | Tomcat+MyFaces+Weld | Tomcat+Mojarra+OWB | Tomcat+MyFaces+OWB |
-----------|---------------|-----------|-------|----------|-----------|---------|----------------|----------------|-------|----
+*OmniFaces* | JBoss | GlassFish/Payara | TomEE | Liberty | WebLogic | Tomcat+Mojarra+Weld | Tomcat+MyFaces+Weld | Tomcat+Mojarra+OWB | Tomcat+MyFaces+OWB | Jetty+MyFaces+Weld |
+----------|---------------|-----------|-------|----------|-----------|---------|----------------|----------------|-------|-------|----
 **2.0** | WF&nbsp;8.1 | 4.0&nbsp;**(+)**<br/>4.1 |  | - | - |  |  | **(X)** | **(X)**
 **2.1** | WF&nbsp;8.2 | 4.1 | 1.7.2 | 8.5.5.6&nbsp;**($)** |  | 8.0.21+2.2.10+2.2.10 | 8.0.21+2.2.8+2.2.10 | 8.0.23+2.2.11+1.5.0&nbsp;**($)** | 8.0.23+2.2.8+1.5.0&nbsp;**($)** 
 **2.2** | WF&nbsp;8.2.1<br/>WF&nbsp;9.0.1 | 4.1.1.154 | 7.0.0&nbsp;M1 | 8.5.5.8 |  | 8.0.30+2.2.12+2.3.2 | 8.0.30+2.2.9+2.3.2 | 8.0.30+2.2.12+1.6.2 | 8.0.30+2.2.9+1.6.2
-**2.3** | WF&nbsp;8.2.1<br/>WF&nbsp;9.0.2<br/>WF&nbsp;10.0.0 | 4.1.1.161 | 7.0.0&nbsp;M2&nbsp;**(#)** | 8.5.5.8 |  | 8.0.32+2.2.13+2.3.3 | 8.0.32+2.2.9+2.3.3 | 8.0.32+2.2.13+1.6.2 | 8.0.32+2.2.9+1.6.2
+**2.3** | WF&nbsp;8.2.1<br/>WF&nbsp;9.0.2<br/>WF&nbsp;10.0.0 | 4.1.1.161 | 7.0.0&nbsp;M2&nbsp;**(#)** | 8.5.5.8 |  | 8.0.32+2.2.13+2.3.3 | 8.0.32+2.2.9+2.3.3 | 8.0.32+2.2.13+1.6.2 | 8.0.32+2.2.9+1.6.2 | 9.2.18+2.2.10+2.3.4&nbsp;**(!)** |
 **2.4** | WF&nbsp;8.2.1<br/>WF&nbsp;9.0.2<br/>WF&nbsp;10.0.0<br/>EAP&nbsp;7.0.0 | 4.1.1.162 | 7.0.0&nbsp;**(#)**<br/>7.0.0&nbsp;PLUME&nbsp;**(#)** | 8.5.5.9 | 12.2.1&nbsp;**(%)** | 8.0.35+2.2.13+2.3.4 | 8.0.35+2.2.10+2.3.4 |  | 
 
 **(+)** Only `#{now}` and `#{startup}` fails. This is a bug in GlassFish 4.0 and already fixed in 4.1 and newer. [There are workarounds](http://stackoverflow.com/q/22885691/157882).
@@ -33,5 +33,7 @@ Our live showcase applications runs on OpenShift, which uses JBoss EAP / WildFly
 **(#)** OpenWebBeans 1.6.2 and 1.6.3 (and probably all older versions too) will throw NPE during deserializing the session scoped CDI bean responsible for holding `<o:socket>` channels and users. The websocket continues working, but endusers have to refresh their pages after a server restart in order to reconnect the websocket. See also [OWB issue 1123](https://issues.apache.org/jira/browse/OWB-1123).
 
 **(%)** When using `<o:socket>` in WebLogic, make sure that any servlet filters matching `/omnifaces.push/*` URL pattern (thus, also those `/*` catch-all filters) are reconfigured to skip this URL pattern, or at least have `<async-supported>true</async-supported>` set and do **not** touch the websocket handshake request/response. On contrary to all other servers, WebLogic invokes webapp-provided filters before its internal websocket filter. If the webapp provides e.g. a GZIP filter, then that could corrupt the websocket handshake request with a JavaScript error "Invalid status line".
+
+**(!)** Difficult to get jetty working.  Required using "jsp-impl=glassfish" in jsp.ini as "jsp-impl=apache" causes MyFaces to detect CDI container as Apache Tomcat 7.  Needed to add BeanManager config info to jetty.xml config file and web.xml file.  Did not need to add any weld servlet listeners to web.inf.  Needed to explicitly include WebInfIncludeJarPattern set to avoid annotation scanning timeouts.   Required raising max fileno from 5000 to 500000 under linux to avoid too many open files (might have been related to webapp annotation scanning).
 
 A "-" in the table means there wasn't a server available for the given Java EE version at the time OmniFaces was released. If there's nothing listed in the table for an OmniFaces/server combination it means we didn't test it, but it may just work.
