@@ -124,7 +124,7 @@ public class PrimeFacesScriptProcessor implements SystemEventListener {
 
     @Override
     public void processEvent(SystemEvent event) throws AbortProcessingException {
-        FacesContext context = event.getFacesContext();
+        FacesContext context = event.getFacesContext(); // Or FacesContext.getCurrentInstance() if not JSF 2.3 yet.
         ProjectStage projectStage = context.getApplication().getProjectStage();
         PrimeConfiguration primeConfiguration = RequestContext.getCurrentInstance().getApplicationContext().getConfig();
 
