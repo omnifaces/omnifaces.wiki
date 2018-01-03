@@ -27,7 +27,7 @@ Since OmniFaces 2.5, newest versions of WildFly, Payara and TomEE are covered in
 | **2.4**     | WF&nbsp;10.0.0 | 4.1.1.162        | 7.0.0&nbsp;**(#)** | 8.5.5.9              | 12.2.1&nbsp;**(%)** | 8.0.35+2.2.13+2.3.4  | 8.0.35+2.2.10+2.3.4 |                                  |                                 |                                  |
 | **2.5**     | WF&nbsp;10.0.0 | 4.1.1.162        | 7.0.0&nbsp;**(#)** |                      |                     | 8.5.3+2.2.13+2.3.5   | 8.5.3+2.2.11+2.3.5  |                                  |                                 |                                  |
 | **2.6**     | WF&nbsp;10.0.0 | 4.1.1.163        | 7.0.1&nbsp;**(#)** |                      |                     | 8.5.8+2.2.14+2.4.2   | 8.5.8+2.2.12+2.4.2  |                                  |                                 |                                  |
-| **3.0**     | WF&nbsp;10.1.0 | 4.1.1.171.1      | 7.0.3&nbsp;**(#)** |                      |                     | 8.5.15+2.3.0+3.0.0   |                     |                                  |                                 |                                  |
+| **3.0**     | WF&nbsp;11.0.0 | 5.0.0.Alpha3      | 7.0.4&nbsp;**(#)** |                      |                     | 8.5.24+2.3.3+3.0.2   |                     |                                  |                                 |                                  |
 
 
 **(+)** Only `#{now}` and `#{startup}` fails. This is a bug in GlassFish 4.0 and already fixed in 4.1 and newer. [There are workarounds](http://stackoverflow.com/q/22885691/157882).
