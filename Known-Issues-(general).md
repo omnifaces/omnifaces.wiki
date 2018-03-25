@@ -92,6 +92,22 @@ Rendering of a page with `<o:viewParam>` / `<o:enableRestorableView>` (in fact, 
 
 This is caused by a MyFaces bug in component ID generation. This has been reported as [MyFaces issue 3709](https://issues.apache.org/jira/browse/MYFACES-3709) and is fixed in MyFaces 2.0.18/2.1.12.
 
+### MyFaces 2.3.0
+
+`<o:onloadScript>` fails on every ajax request with:
+
+    java.lang.AbstractMethodError: org.omnifaces.component.script.OnloadScript$1.getWrapped()Ljavax/faces/context/ResponseWriter;
+        at org.omnifaces.component.script.OnloadScript$1.writeText(OnloadScript.java:119)
+        at org.apache.myfaces.view.facelets.compiler.LiteralTextInstruction.write(LiteralTextInstruction.java:38)
+        at org.apache.myfaces.view.facelets.compiler.UIInstructions.encodeBegin(UIInstructions.java:46)
+        at org.apache.myfaces.view.facelets.compiler.UILeaf.encodeAll(UILeaf.java:491)
+        at javax.faces.component.UIComponentBase.encodeChildren(UIComponentBase.java:636)
+        at org.omnifaces.component.script.OnloadScript.processEvent(OnloadScript.java:124)
+        at javax.faces.event.SystemEvent.processListener(SystemEvent.java:49)
+        at javax.faces.event.ComponentSystemEvent.processListener(ComponentSystemEvent.java:57)
+        at org.apache.myfaces.application._ApplicationUtils._traverseListenerListWithCopy(_ApplicationUtils.java:168)
+
+This is caused by a bug in MyFaces. This has been reported as [issue 4208](https://issues.apache.org/jira/browse/MYFACES-4208) and will be fixed in 2.3.1.
 
 ### PrimeFaces 2.0-3.1
 
