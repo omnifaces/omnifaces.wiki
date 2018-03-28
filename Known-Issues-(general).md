@@ -109,6 +109,16 @@ This is caused by a MyFaces bug in component ID generation. This has been report
 
 This is caused by a bug in MyFaces. This has been reported as [issue 4208](https://issues.apache.org/jira/browse/MYFACES-4208) and will be fixed in 2.3.1.
 
+`@ViewScoped` unload will in OmniFaces 2.6.8 or older fail as below (not affecting the web application's functionality, only the memory usage):
+
+    java.lang.ClassCastException: [B cannot be cast to java.base/java.lang.Integer
+        at org.omnifaces.util.Hacks.removeViewState(Hacks.java:432)
+        at org.omnifaces.viewhandler.OmniViewHandler.unloadView(OmniViewHandler.java:134)
+        at org.omnifaces.viewhandler.OmniViewHandler.restoreView(OmniViewHandler.java:101)
+        at javax.faces.application.ViewHandlerWrapper.restoreView(ViewHandlerWrapper.java:97)
+
+This is caused by a bug in OmniFaces and is fixed in 2.6.9.
+
 ### PrimeFaces 2.0-3.1
 
 The `FullAjaxExceptionHandler` will not work on PrimeFaces ajax requests, because PrimeFaces did by design not support an ajax render of `@all` before version 3.2. If you can't upgrade to at least PrimeFaces 3.2, then you can workaround it with the following script which should be loaded after PrimeFaces' own scripts (just referencing it by `<h:outputScript>` anywhere in the view ought to be sufficient):
