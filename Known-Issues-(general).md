@@ -109,6 +109,8 @@ This is caused by a MyFaces bug in component ID generation. This has been report
 
 This is caused by a bug in MyFaces. This has been reported as [issue 4208](https://issues.apache.org/jira/browse/MYFACES-4208) and will be fixed in 2.3.1.
 
+### MyFaces 2.3.x
+
 `@ViewScoped` unload will in OmniFaces 2.6.8 or older fail as below (not affecting the web application's functionality, only the memory usage):
 
     java.lang.ClassCastException: [B cannot be cast to java.base/java.lang.Integer
