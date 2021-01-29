@@ -182,3 +182,8 @@ Register it as below in `faces-config.xml`:
 # Note
 
 Note that you can this way not make use of the PrimeFaces specific `<facet name="first|middle|last">` facets in `<h:head>` to render resources at a specific location in the HTML `<head>`. But this PrimeFaces-specific feature is already not recognized by `CombinedResourceHandler` anyway.
+
+# PrimeFaces Extensions
+
+Starting with `10.0.0` PrimeFaces Extensions now includes these classes so you don't have to keep them up to date with every PF version change. 
+See ticket: https://github.com/primefaces-extensions/primefaces-extensions/issues/293
