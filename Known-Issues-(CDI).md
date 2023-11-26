@@ -12,7 +12,7 @@ In a nutshell, a CDI extension which is enclosed in a JAR in a WAR in an EAR is 
 
 For the CDI converter/validator this has been [workarounded/fixed](https://code.google.com/p/omnifaces/source/detail?r=d46465dff9d29df2460af21075b576a2367ece48) by lazily collecting all converters/validators eligible for injection inside a CDI application scoped bean instead of proactively collecting them inside a CDI extension. 
 
-For the CDI viewscope there's no workaround/solution as it really needs to be initialized through a CDI extension. There's no way of registering a new CDI context other than through `AfterBeanDiscovery#addContext()` which should take place in a CDI extension. This means that the OmniFaces CDI `@ViewScoped` would work in only one WAR of such an EAR. Again, this is not a problem in OmniFaces and can not be solved from the OmniFaces side. See also [issue 252](https://code.google.com/p/omnifaces/issues/detail?id=252).
+For the CDI viewscope there's no workaround/solution as it really needs to be initialized through a CDI extension. There's no way of registering a new CDI context other than through `AfterBeanDiscovery#addContext()` which should take place in a CDI extension. This means that the OmniFaces CDI `@ViewScoped` would work in only one WAR of such an EAR. Again, this is not a problem in OmniFaces and can not be solved from the OmniFaces side.
 
 So far, those issues are fleshed out in [this blog](http://balusc.blogspot.com/2013/10/cdi-behaved-unexpectedly-in-ear-so.html) and the following EAR-capable application servers have been tested for the CDI features:
 
