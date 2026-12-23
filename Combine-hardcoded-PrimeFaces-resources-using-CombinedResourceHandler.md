@@ -4,10 +4,28 @@ That is too late for `CombinedResourceHandler`, so by default each of them is a 
 The solution is to add them as component resources before the page is rendered.
 `CombinedResourceHandler` then combines them, and the `HeadRenderer` of PrimeFaces skips them because they are already there.
 
-The code below works with Mojarra and MyFaces.
-PrimeFaces 16 and 17 differ only in how the name of the theme is determined.
+Both solutions below work with PrimeFaces 16 and 17, on Mojarra and MyFaces.
+Keep the `HeadRenderer` of PrimeFaces in both cases: it also renders `PrimeFaces.settings`, the error pages and the theme configurator.
 
-## 1. Create a `PhaseListener`
+## With PrimeFaces Extensions
+
+[PrimeFaces Extensions](https://github.com/primefaces-extensions/primefaces-extensions) already has a class for this.
+Use the version of PrimeFaces Extensions which belongs to your version of PrimeFaces, and register the class in `faces-config.xml`:
+
+```xml
+<application>
+    <resource-handler>org.omnifaces.resourcehandler.CombinedResourceHandler</resource-handler>
+</application>
+<lifecycle>
+    <phase-listener>org.primefaces.extensions.application.PrimeFacesResourceProcessor</phase-listener>
+</lifecycle>
+```
+
+That's all.
+
+## Without PrimeFaces Extensions
+
+### 1. Create a `PhaseListener`
 
 This is the version for PrimeFaces 17:
 
@@ -94,7 +112,7 @@ private static String getTheme(FacesContext context, PrimeRequestContext primeCo
 }
 ```
 
-## 2. Register it in `faces-config.xml`
+### 2. Register it in `faces-config.xml`
 
 ```xml
 <application>
@@ -105,11 +123,9 @@ private static String getTheme(FacesContext context, PrimeRequestContext primeCo
 </lifecycle>
 ```
 
-That's all. Keep the `HeadRenderer` of PrimeFaces: it also renders `PrimeFaces.settings`, the error pages and the theme configurator.
-
 ## Notes
 
 - The theme must come before `components.css`. That's why the code puts it at the start of the head resources.
 - The locale file, such as `locale-en.js`, can still be a separate request.
-- The `PrimeFacesResourceProcessor` and `PrimeFacesScriptProcessor` classes of PrimeFaces Extensions replace the `HeadRenderer`. Don't use them together with the code above. They render the script with `PrimeFaces.settings` before the combined script, so the settings are not applied.
+- PrimeFaces Extensions also has a `PrimeFacesScriptProcessor`. It is only needed when you replace the `HeadRenderer` of PrimeFaces, so you don't need it here. Up to and including 16.0.5 and 17.0.0-M2 it renders `PrimeFaces.settings` too early, so the settings are not applied. See [this pull request](https://github.com/primefaces-extensions/primefaces-extensions/pull/3106).
 - For PrimeFaces 15 and older, see the [previous version of this page](https://github.com/omnifaces/omnifaces/wiki/Combine-hardcoded-PrimeFaces-resources-using-CombinedResourceHandler/68517dd248eca9da0b15304b3ca684756d1daa5c).
